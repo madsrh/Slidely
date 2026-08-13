@@ -1,0 +1,31 @@
+:root { --transition-duration: 2s; }
+
+body { margin: 0; overflow: hidden; background: #000; cursor: none; }
+
+#slideshow { position: relative; width: 100vw; height: 100vh; }
+
+.slide { position: absolute; inset: 0; width: 100%; height: 100%; }
+.slide img, .slide video { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* FADE */
+#slideshow.mode-fade .slide { opacity: 0; transition: opacity var(--transition-duration) ease-in-out; }
+#slideshow.mode-fade .slide.active { opacity: 1; }
+#slideshow.mode-fade .slide.exit { opacity: 0; }
+
+/* SLIDE (new comes up from the bottom, old leaves upward) */
+#slideshow.mode-slide .slide { opacity: 1; transform: translateY(100%); transition: transform var(--transition-duration) ease-in-out; }
+#slideshow.mode-slide .slide.active { transform: translateY(0); }
+#slideshow.mode-slide .slide.exit { transform: translateY(-100%); }
+
+/* OVER EXPOSE (blooms through white) */
+#slideshow.mode-overexpose .slide {
+  opacity: 0; filter: brightness(6);
+  transition: opacity var(--transition-duration) ease-in-out, filter var(--transition-duration) ease-in-out;
+}
+#slideshow.mode-overexpose .slide.active { opacity: 1; filter: brightness(1); }
+#slideshow.mode-overexpose .slide.exit { opacity: 0; filter: brightness(6); }
+
+/* NONE (instant cut) */
+#slideshow.mode-none .slide { opacity: 0; }
+#slideshow.mode-none .slide.active { opacity: 1; }
+#slideshow.mode-none .slide.exit { opacity: 0; }

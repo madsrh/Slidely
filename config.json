@@ -1,0 +1,9 @@
+{
+    "defaultDuration": 6,
+    "transitionDuration": 1.5,
+    "transitionType": "random",
+    "shuffle": false,
+    "maxItems": 200,
+    "location": "",
+    "theme": "dark"
+}
